@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A tournament is an orientation of a complete graph, with no loops and exactly one arc between each pair of distinct vertices.",
+      "id": "tournament",
+      "lean_fragment": "def SolidResolvingTournamentTarget.IsTournament {V : Type*} (R : V → V → Prop) : Prop :=\n  (∀ v, ¬ R v v) ∧ ∀ u v, u ≠ v → Xor (R u v) (R v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance $d(u,v)$ is the length of a shortest directed path from $u$ to $v$, and equals $\\infty$ if $v$ is unreachable from $u$.",
+      "id": "directed-distance",
+      "lean_fragment": "noncomputable def SolidResolvingTournamentTarget.directedDistance {V : Type*}\n    (R : V → V → Prop) (u v : V) : ℕ∞ :=\n  letI : Quiver V := ⟨fun a b => PLift (R a b)⟩\n  ⨅ p : Quiver.Path u v, (p.length : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty vertex set $X$, put $d(u,X)=\\min_{x\\in X}d(u,x)$.",
+      "id": "distance-to-set",
+      "lean_fragment": "noncomputable def SolidResolvingTournamentTarget.distanceToSet {V : Type*}\n    (R : V → V → Prop) (u : V) (X : Set V) : ℕ∞ :=\n  ⨅ v : X, SolidResolvingTournamentTarget.directedDistance R u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(T)$ is solid-resolving if, for every vertex $v\\in V(T)$ and every nonempty subset $X\\subseteq V(T)$ with $X\\ne\\{v\\}$, there is a vertex $w\\in S$ satisfying $d(w,v)\\ne d(w,X)$.",
+      "id": "solid-resolving",
+      "lean_fragment": "def SolidResolvingTournamentTarget.IsSolidResolving {V : Type*}\n    (R : V → V → Prop) (S : Set V) : Prop :=\n  ∀ (v : V) (X : Set V), X.Nonempty → X ≠ {v} →\n    ∃ w : V, w ∈ S ∧ SolidResolvingTournamentTarget.directedDistance R w v ≠\n      SolidResolvingTournamentTarget.distanceToSet R w X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The solid-metric dimension $\\beta_S(T)$ is the minimum cardinality of such an $S$.",
+      "id": "dimension",
+      "lean_fragment": "noncomputable def SolidResolvingTournamentTarget.solidMetricDimension {V : Type*}\n    [Fintype V] (R : V → V → Prop) : ℕ :=\n  sInf {k : ℕ | ∃ S : Finset V,\n    SolidResolvingTournamentTarget.IsSolidResolving R (S : Set V) ∧ S.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every tournament $T$ on $n$ vertices, its solid-metric dimension satisfies $\\beta_S(T)\\ge b$ for each of the six pairs\n$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "universal-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ R : Fin 6 → Fin 6 → Prop, IsTournament R → 4 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 7 → Fin 7 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 8 → Fin 8 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 9 → Fin 9 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 10 → Fin 10 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 11 → Fin 11 → Prop, IsTournament R → 6 ≤ solidMetricDimension R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "order-6-lower-bound",
+      "lean_fragment": "  (∀ R : Fin 6 → Fin 6 → Prop, IsTournament R → 4 ≤ solidMetricDimension R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "order-7-lower-bound",
+      "lean_fragment": "  (∀ R : Fin 7 → Fin 7 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "order-8-lower-bound",
+      "lean_fragment": "  (∀ R : Fin 8 → Fin 8 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "order-9-lower-bound",
+      "lean_fragment": "  (∀ R : Fin 9 → Fin 9 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "order-10-lower-bound",
+      "lean_fragment": "  (∀ R : Fin 10 → Fin 10 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "id": "order-11-lower-bound",
+      "lean_fragment": "  (∀ R : Fin 11 → Fin 11 → Prop, IsTournament R → 6 ≤ solidMetricDimension R)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ddd0946789f9901d42d3dd86b24c0b28d2b65c1",
+  "reading": {
+    "en": {
+      "contribution": "The target states all six universal lower bounds in Conjecture 3.4. It uses the literal solid-resolving predicate of Definition 1.1 and includes tournaments with unreachable ordered vertex pairs.",
+      "credit": "Anni Hakanen and Pavan P D posed Conjecture 3.4 in Solid-Resolving Sets on Directed Graphs, arXiv:2610.35041v1, p. 8. TrureTuring records the complete proof as SolidResolvingTournament.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The least solid-metric dimension at a given tournament order measures how few landmarks can distinguish a single vertex from each competing nonempty set by directed distance.",
+      "statement": "Prove that for every tournament $T$ on $n$ vertices, its solid-metric dimension satisfies $\\beta_S(T)\\ge b$ for each of the six pairs\n$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "title": "Hakanen–Pavan Conjecture 3.4 on the solid-metric dimension of tournaments"
+    },
+    "zh": {
+      "contribution": "冻结目标完整陈述猜想 3.4 的六条全称下界，直接使用定义 1.1 的实心解析条件，覆盖有不可达顶点对的竞赛图。",
+      "credit": "Anni Hakanen 和 Pavan P D 在 arXiv:2610.35041v1 第 8 页提出猜想 3.4。完整的形式化证明登记为固定 TrureTuring 提交中的 SolidResolvingTournament.result。",
+      "motivation": "给定阶数竞赛图的实心度量维数下界，约束了以有向距离区分单个顶点和其他非空顶点子集所需的标志顶点数。",
+      "statement": "证明对于下列六个数对中的每个 $(n,b)$，任意含 $n$ 个顶点的竞赛图 $T$ 的实心度量维数均满足 $\\beta_S(T)\\ge b$：\n$$ (n,b)\\in\\{(6,4),(7,5),(8,5),(9,5),(10,5),(11,6)\\}. $$",
+      "title": "Hakanen–Pavan 猜想 3.4：竞赛图的实心度量维数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084056-702D-HakanenPavanTournamentSolidMetricConjecture34",
+  "review_scope": {
+    "boundary_cases": "The empty path gives self-distance zero. An empty path index gives infinity for an unreachable pair. The resolving predicate quantifies nonempty subsets other than the singleton of the vertex and includes larger subsets containing that vertex.",
+    "correspondence": {
+      "conclusion": "In order from six to eleven vertices, the conclusion requires that the solid-metric dimension be at least 4, 5, 5, 5, 5, and 6 respectively.",
+      "correspondence": "A bijection to Fin n preserves arcs, directed distances, nonempty vertex subsets, resolving witnesses and cardinalities. The six README pairs therefore give the six conjuncts of wishpool_target_prop.",
+      "definitions": "The target uses the loopless exclusive orientation relation, shortest directed distances in the extended naturals, the finite minimum of distances to subset members, the literal condition in Definition 1.1, and the least cardinality of a solid-resolving set.",
+      "hypotheses": "Each conjunct universally quantifies relations on the corresponding Fin type and assumes the tournament predicate. Exact order is built into the vertex type and the hypothesis permits non-strong orientations.",
+      "reviewer": "site-review-3w-wsZeFaBlQGgUSiitRwx-dwYUTZ6XmofNP5kVPmfk",
+      "scope": "The registered proposition is the six lower bounds on page 8. The following paragraph separately discusses arbitrary orders and the existence of orientations attaining intermediate dimensions.",
+      "source_statement": "Conjecture 3.4 on page 8 of arXiv:2610.35041v1 states six lower bounds for orientations of complete graphs. Section 3.1 introduces this meaning of the oriented complete-graph notation on page 7."
+    },
+    "dependencies": "The frozen target imports Mathlib for Fin, sets, finsets, quiver paths and infima. Definition 1.1 supports the resolving predicate and the surrounding source gives the directed distance conventions.",
+    "domains": "Vertices lie in Fin n for exactly the six displayed orders. The arc relation is Prop-valued, candidate landmark sets are finite, distances are extended naturals, and the dimension and its bounds are natural numbers.",
+    "nonvacuity": "The transitive tournament exists in each order. The full vertex set resolves every allowed pair, using the distinguished vertex when it lies outside the competing subset and another member of the subset when it lies inside.",
+    "preparer": "site-publication-4ddd0946789f9901d42d3dd86b24c0b28d2b65c1",
+    "reviewer": "site-review-3w-wsZeFaBlQGgUSiitRwx-dwYUTZ6XmofNP5kVPmfk",
+    "source_sha256": "2596e4ce7636e25cfb2afca9f3145ba886046ba1030d28fce0e2d3d01aea801a",
+    "target_digest": "9dbbbfbe6228682ffefdff2975bf7469e33ff9ecdf9f35e42824e1b73ea5bb60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anni Hakanen",
+      "Pavan P D"
+    ],
+    "locator": "§3.1, Conjecture 3.4, printed and PDF p. 8. Directed distance and Definition 1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Hakanen and Pavan posed all six inequalities in Conjecture 3.4 on the basis of randomized searches. TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves all six for every tournament, through SolidResolvingTournament.result.",
+    "revision": "4ddd0946789f9901d42d3dd86b24c0b28d2b65c1",
+    "sha256": "2596e4ce7636e25cfb2afca9f3145ba886046ba1030d28fce0e2d3d01aea801a"
+  },
+  "source_digest": "2596e4ce7636e25cfb2afca9f3145ba886046ba1030d28fce0e2d3d01aea801a",
+  "sources": {
+    "README.md": {
+      "sha256": "2596e4ce7636e25cfb2afca9f3145ba886046ba1030d28fce0e2d3d01aea801a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef SolidResolvingTournamentTarget.IsTournament {V : Type*} (R : V → V → Prop) : Prop :=\n  (∀ v, ¬ R v v) ∧ ∀ u v, u ≠ v → Xor (R u v) (R v u)\n\nnoncomputable def SolidResolvingTournamentTarget.directedDistance {V : Type*}\n    (R : V → V → Prop) (u v : V) : ℕ∞ :=\n  letI : Quiver V := ⟨fun a b => PLift (R a b)⟩\n  ⨅ p : Quiver.Path u v, (p.length : ℕ∞)\n\nnoncomputable def SolidResolvingTournamentTarget.distanceToSet {V : Type*}\n    (R : V → V → Prop) (u : V) (X : Set V) : ℕ∞ :=\n  ⨅ v : X, SolidResolvingTournamentTarget.directedDistance R u v\n\ndef SolidResolvingTournamentTarget.IsSolidResolving {V : Type*}\n    (R : V → V → Prop) (S : Set V) : Prop :=\n  ∀ (v : V) (X : Set V), X.Nonempty → X ≠ {v} →\n    ∃ w : V, w ∈ S ∧ SolidResolvingTournamentTarget.directedDistance R w v ≠\n      SolidResolvingTournamentTarget.distanceToSet R w X\n\nnoncomputable def SolidResolvingTournamentTarget.solidMetricDimension {V : Type*}\n    [Fintype V] (R : V → V → Prop) : ℕ :=\n  sInf {k : ℕ | ∃ S : Finset V,\n    SolidResolvingTournamentTarget.IsSolidResolving R (S : Set V) ∧ S.card = k}\n\nopen SolidResolvingTournamentTarget\n\ndef wishpool_target_prop : Prop :=\n  (∀ R : Fin 6 → Fin 6 → Prop, IsTournament R → 4 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 7 → Fin 7 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 8 → Fin 8 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 9 → Fin 9 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 10 → Fin 10 → Prop, IsTournament R → 5 ≤ solidMetricDimension R) ∧\n  (∀ R : Fin 11 → Fin 11 → Prop, IsTournament R → 6 ≤ solidMetricDimension R)\n",
+    "state": "preparing",
+    "target_digest": "9dbbbfbe6228682ffefdff2975bf7469e33ff9ecdf9f35e42824e1b73ea5bb60"
+  },
+  "target_id": "proposition"
+}

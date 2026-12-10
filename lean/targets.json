@@ -24,6 +24,30 @@
           "value": "这些下界约束了六个小阶数竞赛图中，利用有向距离将单个顶点与其他每个非空顶点子集区分开所需的最少标志顶点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty path gives self-distance zero. An empty path index gives infinity for an unreachable pair. The resolving predicate quantifies nonempty subsets other than the singleton of the vertex and includes larger subsets containing that vertex.",
+        "correspondence": {
+          "conclusion": "In order from six to eleven vertices, the conclusion requires that the solid-metric dimension be at least 4, 5, 5, 5, 5, and 6 respectively.",
+          "correspondence": "A bijection to Fin n preserves arcs, directed distances, nonempty vertex subsets, resolving witnesses and cardinalities. The six README pairs therefore give the six conjuncts of wishpool_target_prop.",
+          "definitions": "The target uses the loopless exclusive orientation relation, shortest directed distances in the extended naturals, the finite minimum of distances to subset members, the literal condition in Definition 1.1, and the least cardinality of a solid-resolving set.",
+          "hypotheses": "Each conjunct universally quantifies relations on the corresponding Fin type and assumes the tournament predicate. Exact order is built into the vertex type and the hypothesis permits non-strong orientations.",
+          "reviewer": "site-review-3w-wsZeFaBlQGgUSiitRwx-dwYUTZ6XmofNP5kVPmfk",
+          "scope": "The registered proposition is the six lower bounds on page 8. The following paragraph separately discusses arbitrary orders and the existence of orientations attaining intermediate dimensions.",
+          "source_statement": "Conjecture 3.4 on page 8 of arXiv:2610.35041v1 states six lower bounds for orientations of complete graphs. Section 3.1 introduces this meaning of the oriented complete-graph notation on page 7."
+        },
+        "dependencies": "The frozen target imports Mathlib for Fin, sets, finsets, quiver paths and infima. Definition 1.1 supports the resolving predicate and the surrounding source gives the directed distance conventions.",
+        "domains": "Vertices lie in Fin n for exactly the six displayed orders. The arc relation is Prop-valued, candidate landmark sets are finite, distances are extended naturals, and the dimension and its bounds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c0d409840a9577ab820701ecf38d395911c62e3a87d5feab75ab32dafdbcfa2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e71f1e593f011bec5bb8b47c6403f72c5e6a4509c7701d34fe7b993589fdab9"
+        },
+        "nonvacuity": "The transitive tournament exists in each order. The full vertex set resolves every allowed pair, using the distinguished vertex when it lies outside the competing subset and another member of the subset when it lies inside.",
+        "preparer": "site-publication-4ddd0946789f9901d42d3dd86b24c0b28d2b65c1",
+        "reviewer": "site-review-3w-wsZeFaBlQGgUSiitRwx-dwYUTZ6XmofNP5kVPmfk",
+        "source_sha256": "2596e4ce7636e25cfb2afca9f3145ba886046ba1030d28fce0e2d3d01aea801a",
+        "target_digest": "9dbbbfbe6228682ffefdff2975bf7469e33ff9ecdf9f35e42824e1b73ea5bb60"
+      },
       "source": {
         "authors": [
           "Anni Hakanen",
@@ -35,7 +59,7 @@
         "revision": "4ddd0946789f9901d42d3dd86b24c0b28d2b65c1",
         "sha256": "2596e4ce7636e25cfb2afca9f3145ba886046ba1030d28fce0e2d3d01aea801a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9dbbbfbe6228682ffefdff2975bf7469e33ff9ecdf9f35e42824e1b73ea5bb60"
     }
   }
